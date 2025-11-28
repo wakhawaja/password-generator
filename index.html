@@ -3,37 +3,68 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Modern Quiz App</title>
+    <title>Advanced Password Generator</title>
     <link rel="stylesheet" href="style.css" />
   </head>
-
   <body>
-    <!-- DARK MODE TOGGLE -->
-    <div class="theme-switcher">
+    <!-- THEME SWITCH -->
+    <div class="theme-toggle">
+      <span>🌙</span>
       <label class="switch">
-        <input type="checkbox" id="theme-toggle" />
+        <input type="checkbox" id="themeToggle" />
         <span class="slider"></span>
       </label>
-      <span class="theme-label">Dark Mode</span>
+      <span>☀️</span>
     </div>
 
-    <!-- QUIZ APP MAIN CARD -->
-    <div class="app">
-      <h1>Simple Quiz</h1>
+    <!-- MAIN CONTAINER -->
+    <div class="container">
+      <h1>Create a <br /><span>Secure Password</span></h1>
 
-      <div class="top-bar">
-        <div id="progress-text">Question 1 of 10</div>
-        <div id="timer">15s</div>
+      <!-- PASSWORD DISPLAY -->
+      <div class="display">
+        <input type="text" id="password" readonly />
+        <img src="images/eye.png" id="toggleEye" />
+        <img src="images/copy.png" id="copyBtn" />
       </div>
 
-      <div class="progress-bar">
-        <div id="progress-fill"></div>
+      <!-- PASSWORD LENGTH -->
+      <div class="rangeBox">
+        <label>Password Length: <span id="lengthValue">12</span></label>
+        <input type="range" min="8" max="32" value="12" id="lengthSlider" />
       </div>
 
-      <div class="quiz">
-        <h2 id="question">Loading...</h2>
-        <div id="answer-buttons" class="answers"></div>
-        <button id="next-btn">Next</button>
+      <!-- CHECKBOX SETTINGS -->
+      <div class="checkboxes">
+        <label
+          ><input type="checkbox" id="upper" checked /> Uppercase (A-Z)</label
+        >
+        <label
+          ><input type="checkbox" id="lower" checked /> Lowercase (a-z)</label
+        >
+        <label
+          ><input type="checkbox" id="number" checked /> Numbers (0-9)</label
+        >
+        <label
+          ><input type="checkbox" id="symbol" checked /> Symbols
+          (!@#$...)</label
+        >
+      </div>
+
+      <!-- PASSWORD STRENGTH -->
+      <div class="strength">
+        Strength: <span id="strengthStatus" class="weak">Weak</span>
+      </div>
+
+      <!-- GENERATE BUTTON -->
+      <button id="generateBtn">
+        <img src="images/generate.png" />Generate Password
+      </button>
+
+      <!-- PASSWORD HISTORY -->
+      <div class="history">
+        <h3>Recent Passwords</h3>
+        <ul id="historyList"></ul>
       </div>
     </div>
 
